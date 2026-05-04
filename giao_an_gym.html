@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáo Án Gym 3 Tháng — Tăng Cơ Giảm Mỡ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #111114;
+    --surface2: #18181d;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --accent3: #47b4ff;
+    --text: #f0efe8;
+    --muted: #6b6b72;
+    --muted2: #9b9ba2;
+    --red: #ff4747;
+    --green: #47ff8a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(232,255,71,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(71,180,255,0.05) 0%, transparent 60%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted2);
+    margin-top: 1.5rem;
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+  .nav-pill {
+    padding: 10px 20px;
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: var(--surface);
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-pill.active { background: var(--accent); color: #0a0a0b; border-color: var(--accent); }
+
+  /* SECTIONS */
+  .section {
+    padding: 100px 5vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border2);
+    max-width: 80px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 3rem;
+  }
+
+  /* DAY CARDS */
+  .day-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .day-card:hover { border-color: var(--border2); }
+  .day-card-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    min-width: 60px;
+  }
+  .day-name {
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .day-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .tag-power { background: rgba(232,255,71,0.12); color: var(--accent); }
+  .tag-hyper { background: rgba(71,180,255,0.12); color: var(--accent3); }
+  .tag-rest { background: rgba(71,255,138,0.1); color: var(--green); }
+  .day-chevron {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+  .day-card.open .day-chevron { transform: rotate(180deg); }
+  .day-body {
+    display: none;
+    padding: 0 24px 24px;
+  }
+  .day-card.open .day-body { display: block; }
+
+  /* EXERCISE TABLE */
+  .ex-table { width: 100%; border-collapse: collapse; }
+  .ex-table thead tr { border-bottom: 1px solid var(--border2); }
+  .ex-table th {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 0;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+  }
+  .ex-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ex-table tr:last-child td { border-bottom: none; }
+  .ex-name-main { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .ex-name-vn { font-size: 12px; color: var(--muted2); }
+  .ex-sets { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--accent); white-space: nowrap; padding-right: 20px; }
+  .ex-muscle { font-size: 11px; color: var(--accent3); padding-right: 20px; white-space: nowrap; }
+
+  /* TECHNIQUE BOX */
+  .technique-box {
+    background: var(--surface2);
+    border-left: 2px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted2);
+    line-height: 1.7;
+  }
+  .technique-box strong { color: var(--accent2); font-weight: 600; }
+  .technique-steps { list-style: none; margin-top: 8px; }
+  .technique-steps li {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    font-size: 13px;
+    color: var(--muted2);
+  }
+  .technique-steps li::before {
+    content: counter(step);
+    counter-increment: step;
+    position: absolute;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--accent2);
+    color: #000;
+    border-radius: 50%;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 6px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+  }
+  .technique-steps { counter-reset: step; }
+  .common-mistakes { margin-top: 10px; }
+  .mistake-item {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 4px;
+  }
+  .mistake-item::before { content: '✗'; font-weight: 700; }
+
+  /* NUTRITION */
+  .macro-bar-section { margin-bottom: 3rem; }
+  .macro-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .macro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .macro-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .macro-unit { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .macro-label { font-size: 13px; color: var(--muted2); margin-top: 6px; }
+
+  .meal-timeline { position: relative; padding-left: 32px; }
+  .meal-timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border2);
+  }
+  .meal-item { position: relative; margin-bottom: 28px; }
+  .meal-dot {
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border2);
+  }
+  .meal-item.highlight .meal-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(232,255,71,0.4);
+  }
+  .meal-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .meal-name { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .meal-foods {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .food-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .food-item:last-child { border-bottom: none; }
+  .food-name { color: var(--muted2); }
+  .food-amount { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent3); }
+  .food-protein { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--green); margin-left: 12px; }
+  .meal-macro-pills {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .macro-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+  }
+  .pill-p { background: rgba(71,255,138,0.1); color: var(--green); }
+  .pill-c { background: rgba(71,180,255,0.1); color: var(--accent3); }
+  .pill-f { background: rgba(255,107,53,0.1); color: var(--accent2); }
+  .pill-kcal { background: rgba(232,255,71,0.1); color: var(--accent); }
+
+  /* SUPPLEMENT */
+  .supp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+  .supp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .supp-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .supp-dose {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .supp-why { font-size: 13px; color: var(--muted2); line-height: 1.6; }
+  .priority-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .p-must { background: rgba(232,255,71,0.12); color: var(--accent); }
+  .p-good { background: rgba(71,180,255,0.12); color: var(--accent3); }
+  .p-opt { background: rgba(107,107,114,0.2); color: var(--muted2); }
+
+  /* PROGRESS */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .month-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .month-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--muted);
+  }
+  .month-desc { font-size: 14px; color: var(--muted2); }
+  .month-focus { font-size: 12px; color: var(--accent); margin-top: 2px; }
+  .month-weight {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .month-bar-wrap { background: var(--surface2); border-radius: 4px; height: 3px; margin-top: 8px; }
+  .month-bar { height: 3px; border-radius: 4px; background: var(--accent); }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 1.5rem;
+  }
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .tip-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tip-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--border2);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .tip-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .tip-body { font-size: 13px; color: var(--muted2); line-height: 1.7; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 60px 5vw;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer strong { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .macro-grid { grid-template-columns: repeat(2, 1fr); }
+    .month-row { grid-template-columns: 60px 1fr auto; gap: 12px; }
+  }
+
+  /* PRINT */
+  @media print {
+    .day-body { display: block !important; }
+    .day-chevron { display: none; }
+    body { background: white; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Giáo Án Chuyên Sâu · 3 Tháng · Nam 77kg / 1m65</div>
+  <h1>TĂNG CƠ<br><span>GIẢM MỠ</span></h1>
+  <p class="hero-sub">Intermediate lifter · 3 năm kinh nghiệm · Tập trung vai to + chân to</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">77→80</div>
+      <div class="hero-stat-label">kg mục tiêu</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">6</div>
+      <div class="hero-stat-label">ngày/tuần</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">2,800</div>
+      <div class="hero-stat-label">kcal/ngày</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">165g</div>
+      <div class="hero-stat-label">protein/ngày</div>
+    </div>
+  </div>
+  <nav class="nav-pills">
+    <a href="#tap" class="nav-pill">Lịch tập</a>
+    <a href="#ky-thuat" class="nav-pill">Kỹ thuật</a>
+    <a href="#an" class="nav-pill">Dinh dưỡng</a>
+    <a href="#supplement" class="nav-pill">Supplement</a>
+    <a href="#tien-do" class="nav-pill">Tiến độ</a>
+    <a href="#nguyentac" class="nav-pill">Nguyên tắc</a>
+  </nav>
+</section>
+
+<!-- LỊCH TẬP -->
+<section class="section" id="tap">
+  <div class="section-label">Lịch tập tuần</div>
+  <h2 class="section-title">6 NGÀY / TUẦN</h2>
+
+  <div class="day-grid">
+
+    <!-- THỨ 2 -->
+    <div class="day-card open">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">THỨ 2</span>
+        <span class="day-name">Vai + Cánh Tay <small style="font-weight:400;color:var(--muted2);font-size:13px">(ưu tiên vai)</small></span>
+        <span class="day-tag tag-power">POWER</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <table class="ex-table">
+          <thead><tr>
+            <th style="width:35%">Bài tập</th>
+            <th style="width:15%">Sets × Reps</th>
+            <th style="width:20%">Cơ chính</th>
+            <th style="width:30%">Ghi chú</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="ex-name-main">Barbell Overhead Press</div><div class="ex-name-vn">Đẩy tạ đòn qua đầu</div></td>
+              <td class="ex-sets">4 × 5–6</td>
+              <td class="ex-muscle">Vai trước, vai bên</td>
+              <td style="font-size:12px;color:var(--muted2)">Bài nặng nhất, đặt đầu tiên</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Arnold Press</div><div class="ex-name-vn">Đẩy tạ đơn xoay tay</div></td>
+              <td class="ex-sets">4 × 10–12</td>
+              <td class="ex-muscle">3 đầu vai</td>
+              <td style="font-size:12px;color:var(--muted2)">Xoay tay kích thích toàn bộ vai</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Dumbbell Lateral Raise</div><div class="ex-name-vn">Nâng tạ sang ngang</div></td>
+              <td class="ex-sets">4 × 15–20</td>
+              <td class="ex-muscle">Vai bên (deltoid giữa)</td>
+              <td style="font-size:12px;color:var(--muted2)">Siết cơ 1 giây ở đỉnh</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Face Pull</div><div class="ex-name-vn">Kéo dây về mặt</div></td>
+              <td class="ex-sets">4 × 15–20</td>
+              <td class="ex-muscle">Vai sau, rotator cuff</td>
+              <td style="font-size:12px;color:var(--muted2)">Bảo vệ khớp vai</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Barbell Curl</div><div class="ex-name-vn">Curl tạ đòn</div></td>
+              <td class="ex-sets">3 × 10</td>
+              <td class="ex-muscle">Bicep</td>
+              <td style="font-size:12px;color:var(--muted2)">—</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Triceps Rope Pushdown</div><div class="ex-name-vn">Đẩy dây xuống</div></td>
+              <td class="ex-sets">3 × 12–15</td>
+              <td class="ex-muscle">Tricep</td>
+              <td style="font-size:12px;color:var(--muted2)">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- THỨ 3 -->
+    <div class="day-card">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">THỨ 3</span>
+        <span class="day-name">Chân — Quad Focus</span>
+        <span class="day-tag tag-power">POWER</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <table class="ex-table">
+          <thead><tr>
+            <th style="width:35%">Bài tập</th>
+            <th style="width:15%">Sets × Reps</th>
+            <th style="width:20%">Cơ chính</th>
+            <th style="width:30%">Ghi chú</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="ex-name-main">Back Squat</div><div class="ex-name-vn">Squat tạ đòn sau gáy</div></td>
+              <td class="ex-sets">5 × 5</td>
+              <td class="ex-muscle">Quad, mông, lõi</td>
+              <td style="font-size:12px;color:var(--muted2)">Vua bài chân — ưu tiên tuyệt đối</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Leg Press</div><div class="ex-name-vn">Máy đẩy chân</div></td>
+              <td class="ex-sets">4 × 10–12</td>
+              <td class="ex-muscle">Quad, đùi trong</td>
+              <td style="font-size:12px;color:var(--muted2)">Chân rộng hơn vai để kích thích đùi trong</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Hack Squat</div><div class="ex-name-vn">Squat máy hack</div></td>
+              <td class="ex-sets">3 × 12</td>
+              <td class="ex-muscle">Quad (sweep)</td>
+              <td style="font-size:12px;color:var(--muted2)">Tạo độ phình quad bên ngoài</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Leg Extension</div><div class="ex-name-vn">Duỗi chân máy</div></td>
+              <td class="ex-sets">3 × 15–20</td>
+              <td class="ex-muscle">Quad (cô lập)</td>
+              <td style="font-size:12px;color:var(--muted2)">Hoàn thiện quad, siết peak</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Standing Calf Raise</div><div class="ex-name-vn">Kiễng gót đứng</div></td>
+              <td class="ex-sets">5 × 20–25</td>
+              <td class="ex-muscle">Bắp chân</td>
+              <td style="font-size:12px;color:var(--muted2)">Xuống hết biên độ, siết đỉnh</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- THỨ 4 -->
+    <div class="day-card">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">THỨ 4</span>
+        <span class="day-name">Ngực + Lưng</span>
+        <span class="day-tag tag-hyper">HYPERTROPHY</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <table class="ex-table">
+          <thead><tr>
+            <th style="width:35%">Bài tập</th>
+            <th style="width:15%">Sets × Reps</th>
+            <th style="width:20%">Cơ chính</th>
+            <th style="width:30%">Ghi chú</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="ex-name-main">Flat Bench Press</div><div class="ex-name-vn">Đẩy ngực nằm</div></td>
+              <td class="ex-sets">4 × 6–8</td>
+              <td class="ex-muscle">Ngực, vai trước, tricep</td>
+              <td style="font-size:12px;color:var(--muted2)">Hạ 2s, đẩy nổ</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Incline DB Press</div><div class="ex-name-vn">Đẩy nghiêng tạ đơn</div></td>
+              <td class="ex-sets">3 × 10–12</td>
+              <td class="ex-muscle">Ngực trên</td>
+              <td style="font-size:12px;color:var(--muted2)">30–45° cho ngực trên</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Pull-Up</div><div class="ex-name-vn">Kéo xà đơn</div></td>
+              <td class="ex-sets">4 × 8–10</td>
+              <td class="ex-muscle">Lưng rộng, bicep</td>
+              <td style="font-size:12px;color:var(--muted2)">Tốt hơn lat pulldown</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Barbell Row</div><div class="ex-name-vn">Kéo tạ đòn cúi người</div></td>
+              <td class="ex-sets">4 × 8</td>
+              <td class="ex-muscle">Lưng giữa, lưng rộng</td>
+              <td style="font-size:12px;color:var(--muted2)">Ngực chạm tạ, lưng thẳng</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Seated Cable Row</div><div class="ex-name-vn">Kéo dây ngồi</div></td>
+              <td class="ex-sets">3 × 12</td>
+              <td class="ex-muscle">Lưng giữa</td>
+              <td style="font-size:12px;color:var(--muted2)">Siết bả vai 2 giây</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Cable Fly</div><div class="ex-name-vn">Bay ngực dây cáp</div></td>
+              <td class="ex-sets">3 × 15</td>
+              <td class="ex-muscle">Ngực (cô lập)</td>
+              <td style="font-size:12px;color:var(--muted2)">Kéo căng hoàn toàn</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- THỨ 5 -->
+    <div class="day-card">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">THỨ 5</span>
+        <span class="day-name">Nghỉ Hoạt Động</span>
+        <span class="day-tag tag-rest">RECOVERY</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div style="font-size:14px;color:var(--muted2);line-height:1.8">
+          <p>Đi bộ nhanh 20–30 phút · Foam roll toàn thân · Giãn cơ tĩnh 15 phút</p>
+          <p style="margin-top:10px">Ngủ 8 tiếng · Uống đủ 3.5 lít nước · Cơ thể phát triển khi nghỉ ngơi, không phải khi tập.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THỨ 6 -->
+    <div class="day-card">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">THỨ 6</span>
+        <span class="day-name">Vai (lần 2) + Hông / Mông</span>
+        <span class="day-tag tag-hyper">HYPERTROPHY</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <table class="ex-table">
+          <thead><tr>
+            <th style="width:35%">Bài tập</th>
+            <th style="width:15%">Sets × Reps</th>
+            <th style="width:20%">Cơ chính</th>
+            <th style="width:30%">Ghi chú</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="ex-name-main">Seated DB Shoulder Press</div><div class="ex-name-vn">Đẩy tạ đơn ngồi</div></td>
+              <td class="ex-sets">4 × 8–10</td>
+              <td class="ex-muscle">Vai trước, vai bên</td>
+              <td style="font-size:12px;color:var(--muted2)">Lưng tựa ghế, không kiệu</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Cable Lateral Raise</div><div class="ex-name-vn">Nâng dây sang ngang</div></td>
+              <td class="ex-sets">4 × 15</td>
+              <td class="ex-muscle">Vai bên</td>
+              <td style="font-size:12px;color:var(--muted2)">Căng liên tục hơn tạ đơn</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Rear Delt Fly</div><div class="ex-name-vn">Kéo vai sau</div></td>
+              <td class="ex-sets">4 × 15–20</td>
+              <td class="ex-muscle">Vai sau</td>
+              <td style="font-size:12px;color:var(--muted2)">Cơ thường bị bỏ quên nhất</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Upright Row</div><div class="ex-name-vn">Kéo đứng thẳng</div></td>
+              <td class="ex-sets">3 × 12</td>
+              <td class="ex-muscle">Vai bên, thang</td>
+              <td style="font-size:12px;color:var(--muted2)">Kéo tới ngang cằm</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Hip Thrust</div><div class="ex-name-vn">Đẩy hông tạ đòn</div></td>
+              <td class="ex-sets">4 × 10–12</td>
+              <td class="ex-muscle">Mông, gân kheo</td>
+              <td style="font-size:12px;color:var(--muted2)">Siết mông 2 giây đỉnh</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Romanian Deadlift</div><div class="ex-name-vn">Deadlift Romanian</div></td>
+              <td class="ex-sets">3 × 10</td>
+              <td class="ex-muscle">Gân kheo, mông dưới</td>
+              <td style="font-size:12px;color:var(--muted2)">Kéo căng gân kheo hoàn toàn</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- THỨ 7 -->
+    <div class="day-card">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">THỨ 7</span>
+        <span class="day-name">Chân — Hamstring Focus</span>
+        <span class="day-tag tag-power">POWER</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <table class="ex-table">
+          <thead><tr>
+            <th style="width:35%">Bài tập</th>
+            <th style="width:15%">Sets × Reps</th>
+            <th style="width:20%">Cơ chính</th>
+            <th style="width:30%">Ghi chú</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="ex-name-main">Conventional Deadlift</div><div class="ex-name-vn">Kéo tạ chết thông thường</div></td>
+              <td class="ex-sets">4 × 5</td>
+              <td class="ex-muscle">Gân kheo, lưng dưới, mông</td>
+              <td style="font-size:12px;color:var(--muted2)">Bài tổng hợp lớn nhất</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Bulgarian Split Squat</div><div class="ex-name-vn">Squat chân sau kê cao</div></td>
+              <td class="ex-sets">3 × 8 / chân</td>
+              <td class="ex-muscle">Quad, mông, balance</td>
+              <td style="font-size:12px;color:var(--muted2)">Khó nhưng rất hiệu quả</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Lying Leg Curl</div><div class="ex-name-vn">Curl gân kheo nằm</div></td>
+              <td class="ex-sets">4 × 12–15</td>
+              <td class="ex-muscle">Gân kheo (cô lập)</td>
+              <td style="font-size:12px;color:var(--muted2)">Hạ chậm 3–4 giây</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Leg Extension</div><div class="ex-name-vn">Duỗi chân máy</div></td>
+              <td class="ex-sets">3 × 15</td>
+              <td class="ex-muscle">Quad (hoàn thiện)</td>
+              <td style="font-size:12px;color:var(--muted2)">—</td>
+            </tr>
+            <tr>
+              <td><div class="ex-name-main">Seated Calf Raise</div><div class="ex-name-vn">Kiễng gót ngồi</div></td>
+              <td class="ex-sets">4 × 20–25</td>
+              <td class="ex-muscle">Soleus (bắp chân dưới)</td>
+              <td style="font-size:12px;color:var(--muted2)">Kết hợp với thứ 3 cho bắp chân đầy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CN -->
+    <div class="day-card">
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <span class="day-num">CN</span>
+        <span class="day-name">Nghỉ Hoàn Toàn</span>
+        <span class="day-tag tag-rest">FULL REST</span>
+        <span class="day-chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <p style="font-size:14px;color:var(--muted2)">Cơ thể phát triển khi nghỉ ngơi. Không tập. Ngủ đủ giấc, ăn đủ protein, thư giãn.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KỸ THUẬT CHI TIẾT -->
+<section class="section" id="ky-thuat" style="background: var(--surface); padding: 100px 5vw; max-width: 100%; margin: 0;">
+<div style="max-width:1100px;margin:0 auto">
+  <div class="section-label">Hướng dẫn chi tiết</div>
+  <h2 class="section-title">KỸ THUẬT BÀI TẬP</h2>
+
+  <!-- OHP -->
+  <div class="card" style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span style="font-family:'Bebas Neue';font-size:32px;color:var(--accent)">01</span>
+      <div>
+        <div style="font-size:17px;font-weight:600">Overhead Press (OHP)</div>
+        <div style="font-size:13px;color:var(--muted2)">Bài chủ lực để vai to — quan trọng nhất tuần</div>
+      </div>
+    </div>
+    <div class="technique-box">
+      <strong>Chuẩn bị:</strong> Bắp chân cách thanh tạ 15–20cm, tay rộng hơn vai một nắm tay<br>
+      <ol class="technique-steps">
+        <li>Đứng thẳng, hai chân rộng bằng vai, gập đầu gối nhẹ để lấy tạ</li>
+        <li>Đưa tạ ra trước cằm, khuỷu tay hướng về phía trước hơi chéo (45°)</li>
+        <li>Hít sâu, bracing bụng, siết mông để ổn định lưng dưới</li>
+        <li>Đẩy tạ thẳng lên — đầu hơi ngả ra sau để tạ đi thẳng, không vòng</li>
+        <li>Ở đỉnh: tay thẳng, tai nằm giữa hai cánh tay, siết vai</li>
+        <li>Hạ chậm 2–3 giây về vị trí ban đầu</li>
+      </ol>
+      <div class="common-mistakes">
+        <div style="font-size:12px;font-weight:500;color:var(--muted2);margin-bottom:4px">Lỗi phổ biến:</div>
+        <div class="mistake-item">Ưỡn lưng quá mức — siết mông và bụng chặt hơn</div>
+        <div class="mistake-item">Khuỷu tay quá ra ngoài — đẩy về phía trước 45°</div>
+        <div class="mistake-item">Tạ đi vòng cung — để đầu ngả ra sau một chút khi tạ qua đầu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LATERAL RAISE -->
+  <div class="card" style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span style="font-family:'Bebas Neue';font-size:32px;color:var(--accent)">02</span>
+      <div>
+        <div style="font-size:17px;font-weight:600">Lateral Raise — Nâng Tạ Sang Ngang</div>
+        <div style="font-size:13px;color:var(--muted2)">Bài quan trọng nhất để vai bên to — làm vai trông rộng</div>
+      </div>
+    </div>
+    <div class="technique-box">
+      <strong>Bí quyết:</strong> Nặng ít, đúng kỹ thuật, volume cao (15–20 reps)<br>
+      <ol class="technique-steps">
+        <li>Đứng thẳng, hai tay cầm tạ, tạ trước đùi, khuỷu tay hơi cong nhẹ (15°)</li>
+        <li>Nghiêng người về phía trước ~5° — giúp deltoid giữa co tốt hơn</li>
+        <li>Nâng tạ sang hai bên, ngón út cao hơn ngón cái (tưởng tượng đổ nước từ bình)</li>
+        <li>Dừng khi tay ngang vai (90°), siết deltoid bên 1 giây</li>
+        <li>Hạ chậm 2–3 giây — giai đoạn hạ quan trọng không kém giai đoạn nâng</li>
+      </ol>
+      <div class="common-mistakes">
+        <div class="mistake-item">Dùng đà lắc người — giảm cân, làm đúng kỹ thuật</div>
+        <div class="mistake-item">Ngón cái cao hơn ngón út — xoay tay để "đổ nước"</div>
+        <div class="mistake-item">Nâng quá cao qua đầu — chỉ cần tới ngang vai</div>
+        <div class="mistake-item">Hạ quá nhanh — mất 50% hiệu quả bài</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SQUAT -->
+  <div class="card" style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span style="font-family:'Bebas Neue';font-size:32px;color:var(--accent)">03</span>
+      <div>
+        <div style="font-size:17px;font-weight:600">Back Squat — Squat Sau Gáy</div>
+        <div style="font-size:13px;color:var(--muted2)">Vua bài chân — tác động lên toàn bộ quad, mông, lõi</div>
+      </div>
+    </div>
+    <div class="technique-box">
+      <strong>Setup:</strong> Thanh tạ đặt trên cơ thang (không phải trên xương cổ). Tay rộng, khuỷu về sau.<br>
+      <ol class="technique-steps">
+        <li>Đứng chân rộng hơn vai một chút, mũi chân hướng ra ngoài 30°</li>
+        <li>Hít sâu (360° bracing — hít đầy bụng + lưng + hai bên), siết lõi mạnh</li>
+        <li>Gập hông và đầu gối đồng thời — không chỉ ngồi xuống, phải push hông ra sau</li>
+        <li>Xuống đến khi hông thấp hơn đầu gối (parallel hoặc thấp hơn)</li>
+        <li>Đầu gối không được vào trong — push đầu gối ra ngoài theo hướng mũi chân</li>
+        <li>Đứng lên: "push sàn xuống", giữ lưng thẳng, không để hông nhô lên trước ngực</li>
+      </ol>
+      <div class="common-mistakes">
+        <div class="mistake-item">Gót chân nhấc lên — giày tập không phù hợp hoặc linh hoạt mắt cá kém</div>
+        <div class="mistake-item">Đầu gối vào trong (knee cave) — chứng tỏ mông yếu, giảm tạ</div>
+        <div class="mistake-item">Ưỡn lưng (butt wink) — giảm độ sâu hoặc tăng linh hoạt hông</div>
+        <div class="mistake-item">Hông đứng trước ngực khi lên — lỗi "good morning squat"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEADLIFT -->
+  <div class="card" style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span style="font-family:'Bebas Neue';font-size:32px;color:var(--accent)">04</span>
+      <div>
+        <div style="font-size:17px;font-weight:600">Conventional Deadlift — Kéo Tạ Chết</div>
+        <div style="font-size:13px;color:var(--muted2)">Bài tổng hợp cơ toàn thân mạnh nhất</div>
+      </div>
+    </div>
+    <div class="technique-box">
+      <strong>Setup:</strong> Tạ ngang giữa bàn chân, ống chân chạm tạ, chân rộng bằng hông.<br>
+      <ol class="technique-steps">
+        <li>Cúi người, tay bắt tạ ngay sát ống chân — mixed grip hoặc double overhand</li>
+        <li>Hạ hông xuống đến khi đùi gần song song sàn, vai cao hơn hông, hông thấp hơn vai</li>
+        <li>Ngực ưỡn ra, lưng thẳng — tưởng tượng "bẻ gập" thanh tạ để siết lats</li>
+        <li>Hít sâu, siết lõi cực mạnh (Valsalva maneuver)</li>
+        <li>Push chân vào sàn như squat — lúc đầu giống đẩy chân ra, sau đó kéo hông về trước</li>
+        <li>Đứng thẳng: hông và vai lên đồng thời. Siết mông ở đỉnh.</li>
+        <li>Hạ theo hướng ngược lại — hông ra sau trước, sau đó gối gập</li>
+      </ol>
+      <div class="common-mistakes">
+        <div class="mistake-item">Lưng cong (rounded back) — giảm tạ ngay lập tức, nguy hiểm</div>
+        <div class="mistake-item">Kéo bằng lưng thay vì chân — tưởng tượng "đứng lên" chứ không "kéo lên"</div>
+        <div class="mistake-item">Tạ xa ống chân — tạ phải trượt dọc ống chân suốt bài</div>
+        <div class="mistake-item">Hông đứng trước vai — lưng sẽ cong và nguy hiểm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACE PULL -->
+  <div class="card" style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <span style="font-family:'Bebas Neue';font-size:32px;color:var(--accent)">05</span>
+      <div>
+        <div style="font-size:17px;font-weight:600">Face Pull — Kéo Dây Về Mặt</div>
+        <div style="font-size:13px;color:var(--muted2)">Bảo vệ khớp vai — KHÔNG được bỏ qua</div>
+      </div>
+    </div>
+    <div class="technique-box">
+      <strong>Tại sao quan trọng:</strong> Vai sau (posterior deltoid) và cơ xoay ngoài (external rotators) thường yếu hơn vai trước — gây mất cân bằng và chấn thương.<br>
+      <ol class="technique-steps">
+        <li>Dây cáp ngang tầm mặt hoặc cao hơn. Dùng đầu dây rope grip.</li>
+        <li>Bước lui vài bước, tay duỗi thẳng trước mặt</li>
+        <li>Kéo dây về phía mặt — khuỷu tay mở ra ngoài, ngang hoặc cao hơn vai</li>
+        <li>Chia dây ra hai bên tai khi kéo về — hai bàn tay sang ngang tai</li>
+        <li>Siết vai sau và xoay ngoài 2 giây</li>
+        <li>Thả từ từ, kiểm soát hoàn toàn</li>
+      </ol>
+      <div class="common-mistakes">
+        <div class="mistake-item">Khuỷu tay xuống thấp — mất tác dụng lên vai sau</div>
+        <div class="mistake-item">Kéo về cổ thay vì mặt — sai vị trí</div>
+        <div class="mistake-item">Đổ người về sau để kéo nặng — giảm tạ</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- DINH DƯỠNG -->
+<section class="section" id="an">
+  <div class="section-label">Thực đơn chi tiết</div>
+  <h2 class="section-title">DINH DƯỠNG</h2>
+
+  <div class="macro-grid">
+    <div class="macro-card">
+      <div class="macro-num" style="color:var(--accent)">2,800</div>
+      <div class="macro-unit">kcal / ngày</div>
+      <div class="macro-label">Bulk nhẹ (surplus ~300)</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-num" style="color:var(--green)">165g</div>
+      <div class="macro-unit">Protein</div>
+      <div class="macro-label">2.1g / kg cơ thể</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-num" style="color:var(--accent3)">320g</div>
+      <div class="macro-unit">Carbohydrate</div>
+      <div class="macro-label">Năng lượng tập</div>
+    </div>
+    <div class="macro-card">
+      <div class="macro-num" style="color:var(--accent2)">75g</div>
+      <div class="macro-unit">Fat</div>
+      <div class="macro-label">Hormone & hấp thụ</div>
+    </div>
+  </div>
+
+  <div class="meal-timeline">
+
+    <div class="meal-item highlight">
+      <div class="meal-dot"></div>
+      <div class="meal-time">06:30 — BỮA SÁNG</div>
+      <div class="meal-name">Khởi động ngày mới</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Trứng gà luộc</span><span><span class="food-amount">4 quả</span><span class="food-protein">~24g P</span></span></div>
+        <div class="food-item"><span class="food-name">Yến mạch (oats)</span><span><span class="food-amount">100g khô</span><span class="food-protein">~13g P</span></span></div>
+        <div class="food-item"><span class="food-name">Chuối</span><span><span class="food-amount">1 quả lớn</span><span class="food-protein">carb tốt</span></span></div>
+        <div class="food-item"><span class="food-name">Sữa tươi ít béo</span><span><span class="food-amount">300ml</span><span class="food-protein">~10g P</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~47g</span>
+        <span class="macro-pill pill-c">C: ~80g</span>
+        <span class="macro-pill pill-f">F: ~15g</span>
+        <span class="macro-pill pill-kcal">~650 kcal</span>
+      </div>
+    </div>
+
+    <div class="meal-item">
+      <div class="meal-dot"></div>
+      <div class="meal-time">10:00 — BỮA PHỤ SÁNG</div>
+      <div class="meal-name">Bữa cơm giữa buổi</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Ức gà nướng / hấp</span><span><span class="food-amount">200g</span><span class="food-protein">~42g P</span></span></div>
+        <div class="food-item"><span class="food-name">Cơm gạo lứt</span><span><span class="food-amount">1 bát (150g nấu chín)</span><span class="food-protein">carb phức</span></span></div>
+        <div class="food-item"><span class="food-name">Rau xanh xào tỏi</span><span><span class="food-amount">200g</span><span class="food-protein">vitamin</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~45g</span>
+        <span class="macro-pill pill-c">C: ~55g</span>
+        <span class="macro-pill pill-f">F: ~8g</span>
+        <span class="macro-pill pill-kcal">~470 kcal</span>
+      </div>
+    </div>
+
+    <div class="meal-item">
+      <div class="meal-dot"></div>
+      <div class="meal-time">13:00 — BỮA TRƯA</div>
+      <div class="meal-name">Bữa lớn nhất ngày</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Cá ngừ / cá hồi / thịt bò</span><span><span class="food-amount">200g</span><span class="food-protein">~40g P</span></span></div>
+        <div class="food-item"><span class="food-name">Cơm trắng</span><span><span class="food-amount">1.5 bát</span><span class="food-protein">carb chính</span></span></div>
+        <div class="food-item"><span class="food-name">Rau + dầu olive</span><span><span class="food-amount">tùy thích</span><span class="food-protein">fat tốt</span></span></div>
+        <div class="food-item"><span class="food-name">Canh / súp rau</span><span><span class="food-amount">1 tô</span><span class="food-protein">hydration</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~45g</span>
+        <span class="macro-pill pill-c">C: ~70g</span>
+        <span class="macro-pill pill-f">F: ~15g</span>
+        <span class="macro-pill pill-kcal">~600 kcal</span>
+      </div>
+    </div>
+
+    <div class="meal-item highlight">
+      <div class="meal-dot"></div>
+      <div class="meal-time">30 PHÚT TRƯỚC TẬP — PRE-WORKOUT</div>
+      <div class="meal-name">Nạp năng lượng tập luyện</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Whey protein</span><span><span class="food-amount">1 scoop (30g)</span><span class="food-protein">~25g P</span></span></div>
+        <div class="food-item"><span class="food-name">Chuối chín</span><span><span class="food-amount">1–2 quả</span><span class="food-protein">carb nhanh</span></span></div>
+        <div class="food-item"><span class="food-name">Cà phê đen (không đường)</span><span><span class="food-amount">1 ly nhỏ</span><span class="food-protein">caffeine tự nhiên</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~27g</span>
+        <span class="macro-pill pill-c">C: ~30g</span>
+        <span class="macro-pill pill-kcal">~230 kcal</span>
+      </div>
+    </div>
+
+    <div class="meal-item highlight">
+      <div class="meal-dot"></div>
+      <div class="meal-time">SAU TẬP (trong vòng 45 phút) — POST-WORKOUT</div>
+      <div class="meal-name">Window phục hồi quan trọng nhất</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Whey protein</span><span><span class="food-amount">1.5 scoop (45g)</span><span class="food-protein">~37g P</span></span></div>
+        <div class="food-item"><span class="food-name">Khoai lang luộc hoặc cơm</span><span><span class="food-amount">200g</span><span class="food-protein">carb phục hồi</span></span></div>
+        <div class="food-item"><span class="food-name">Creatine</span><span><span class="food-amount">5g</span><span class="food-protein">hấp thụ tốt nhất sau tập</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~40g</span>
+        <span class="macro-pill pill-c">C: ~50g</span>
+        <span class="macro-pill pill-kcal">~370 kcal</span>
+      </div>
+    </div>
+
+    <div class="meal-item">
+      <div class="meal-dot"></div>
+      <div class="meal-time">19:30 — BỮA TỐI</div>
+      <div class="meal-name">Bữa tối giàu protein + fat</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Cá hồi nướng / thịt heo nạc</span><span><span class="food-amount">200g</span><span class="food-protein">~36g P</span></span></div>
+        <div class="food-item"><span class="food-name">Trứng chiên không dầu</span><span><span class="food-amount">2 quả</span><span class="food-protein">~12g P</span></span></div>
+        <div class="food-item"><span class="food-name">Khoai lang / bí đỏ</span><span><span class="food-amount">150g</span><span class="food-protein">carb ít</span></span></div>
+        <div class="food-item"><span class="food-name">Rau xanh nhiều</span><span><span class="food-amount">không giới hạn</span><span class="food-protein">fiber</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~50g</span>
+        <span class="macro-pill pill-c">C: ~30g</span>
+        <span class="macro-pill pill-f">F: ~20g</span>
+        <span class="macro-pill pill-kcal">~490 kcal</span>
+      </div>
+    </div>
+
+    <div class="meal-item">
+      <div class="meal-dot"></div>
+      <div class="meal-time">21:30 — TRƯỚC NGỦ</div>
+      <div class="meal-name">Protein chậm cho phục hồi qua đêm</div>
+      <div class="meal-foods">
+        <div class="food-item"><span class="food-name">Sữa chua Hy Lạp (Greek yogurt)</span><span><span class="food-amount">200g</span><span class="food-protein">~20g P (casein)</span></span></div>
+        <div class="food-item"><span class="food-name">Hạt hạnh nhân / óc chó</span><span><span class="food-amount">30g</span><span class="food-protein">fat tốt</span></span></div>
+      </div>
+      <div class="meal-macro-pills">
+        <span class="macro-pill pill-p">P: ~21g</span>
+        <span class="macro-pill pill-c">C: ~12g</span>
+        <span class="macro-pill pill-f">F: ~17g</span>
+        <span class="macro-pill pill-kcal">~280 kcal</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:2rem">
+    <div style="font-size:13px;font-family:'DM Mono',monospace;color:var(--accent);margin-bottom:8px">TỔNG KẾT NGÀY</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center">
+      <div><div style="font-size:22px;font-weight:600;color:var(--green)">~164g</div><div style="font-size:11px;color:var(--muted)">Protein</div></div>
+      <div><div style="font-size:22px;font-weight:600;color:var(--accent3)">~317g</div><div style="font-size:11px;color:var(--muted)">Carb</div></div>
+      <div><div style="font-size:22px;font-weight:600;color:var(--accent2)">~75g</div><div style="font-size:11px;color:var(--muted)">Fat</div></div>
+      <div><div style="font-size:22px;font-weight:600;color:var(--accent)">~3,090</div><div style="font-size:11px;color:var(--muted)">kcal</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPLEMENT -->
+<section class="section" id="supplement">
+  <div class="section-label">Bổ sung</div>
+  <h2 class="section-title">SUPPLEMENT</h2>
+
+  <div class="supp-grid">
+    <div class="supp-card" style="border-color:rgba(232,255,71,0.25)">
+      <span class="priority-badge p-must">BẮT BUỘC</span>
+      <div class="supp-name">Creatine Monohydrate</div>
+      <div class="supp-dose">5g / ngày — bất kỳ lúc nào</div>
+      <div class="supp-why">Hiệu quả nhất có khoa học chứng minh. Tăng sức mạnh 5–15%, tăng khối lượng cơ, phục hồi nhanh hơn. Dùng mỗi ngày, kể cả ngày không tập.</div>
+    </div>
+    <div class="supp-card" style="border-color:rgba(71,255,138,0.2)">
+      <span class="priority-badge p-must">BẮT BUỘC</span>
+      <div class="supp-name">Whey Protein</div>
+      <div class="supp-dose">1–2 scoop / ngày</div>
+      <div class="supp-why">Bù protein khi khó ăn đủ từ thực phẩm. Hấp thụ nhanh — lý tưởng trước và sau tập. Chọn whey concentrate (rẻ) hoặc isolate (ít lactose).</div>
+    </div>
+    <div class="supp-card">
+      <span class="priority-badge p-good">NÊN DÙNG</span>
+      <div class="supp-name">Vitamin D3 + K2</div>
+      <div class="supp-dose">D3: 2000–5000 IU + K2: 100mcg / ngày</div>
+      <div class="supp-why">Hỗ trợ sản xuất testosterone, hấp thụ canxi, miễn dịch. Người Việt Nam thường thiếu D3 dù nắng nhiều (do tránh nắng). K2 giúp canxi vào xương, không vào động mạch.</div>
+    </div>
+    <div class="supp-card">
+      <span class="priority-badge p-good">NÊN DÙNG</span>
+      <div class="supp-name">Omega-3 (EPA+DHA)</div>
+      <div class="supp-dose">2–3g EPA+DHA / ngày</div>
+      <div class="supp-why">Giảm viêm, tốt cho khớp (quan trọng khi tập nặng), cải thiện nhạy cảm insulin giúp phân tích dinh dưỡng vào cơ tốt hơn. Chọn dầu cá chứng nhận IFOS.</div>
+    </div>
+    <div class="supp-card">
+      <span class="priority-badge p-good">NÊN DÙNG</span>
+      <div class="supp-name">Zinc + Magnesium (ZMA)</div>
+      <div class="supp-dose">ZMA: 1 viên trước ngủ</div>
+      <div class="supp-why">Người tập gym dễ thiếu Zinc và Magnesium qua mồ hôi. Cải thiện chất lượng giấc ngủ, testosterone, phục hồi cơ. Uống khi bụng đói trước ngủ 30 phút.</div>
+    </div>
+    <div class="supp-card">
+      <span class="priority-badge p-opt">TÙY CHỌN</span>
+      <div class="supp-name">Pre-workout (Caffeine)</div>
+      <div class="supp-dose">Caffeine 200mg, 30 phút trước tập</div>
+      <div class="supp-why">Tăng sức bền và sức mạnh ~5–10%. Cà phê đen là đủ và rẻ hơn. Không dùng sau 3pm để không ảnh hưởng giấc ngủ. Không bắt buộc nếu đã đủ năng lượng.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIẾN ĐỘ -->
+<section class="section" id="tien-do" style="background:var(--surface);max-width:100%;padding:100px 5vw;margin:0">
+<div style="max-width:1100px;margin:0 auto">
+  <div class="section-label">Roadmap 3 tháng</div>
+  <h2 class="section-title">LỘ TRÌNH</h2>
+
+  <div class="progress-section">
+    <div class="month-row">
+      <div class="month-label">T01</div>
+      <div>
+        <div style="font-size:15px;font-weight:600">Xây nền tảng</div>
+        <div class="month-focus">Học kỹ thuật · Tăng tải dần · Ăn uống ổn định</div>
+        <div class="month-bar-wrap"><div class="month-bar" style="width:33%"></div></div>
+      </div>
+      <div class="month-weight">77 → 78 kg</div>
+    </div>
+    <div style="font-size:13px;color:var(--muted2);padding-left:80px;margin-bottom:24px;line-height:1.8">
+      Tuần 1–2: Học kỹ thuật đúng, bắt đầu creatine loading (20g/ngày × 5 ngày hoặc 5g/ngày liên tục). Tuần 3–4: Bắt đầu progressive overload nghiêm túc — ghi chép tạ mỗi buổi.
+    </div>
+
+    <div class="month-row">
+      <div class="month-label">T02</div>
+      <div>
+        <div style="font-size:15px;font-weight:600">Tăng tốc</div>
+        <div class="month-focus">Tối đa hóa volume · Đẩy mạnh protein · Tăng tải mỗi tuần</div>
+        <div class="month-bar-wrap"><div class="month-bar" style="width:66%"></div></div>
+      </div>
+      <div class="month-weight">78 → 79 kg</div>
+    </div>
+    <div style="font-size:13px;color:var(--muted2);padding-left:80px;margin-bottom:24px;line-height:1.8">
+      Deload cuối tháng 1, sau đó tăng tải mạnh hơn. Thêm drop sets hoặc rest-pause vào cuối các bài cô lập (lateral raise, leg extension). Đo vòng vai và đùi.
+    </div>
+
+    <div class="month-row">
+      <div class="month-label">T03</div>
+      <div>
+        <div style="font-size:15px;font-weight:600">Hoàn thiện</div>
+        <div class="month-focus">Giảm calo nhẹ · Giữ cơ · Tăng tính rõ nét</div>
+        <div class="month-bar-wrap"><div class="month-bar" style="width:100%"></div></div>
+      </div>
+      <div class="month-weight">79 → 80 kg</div>
+    </div>
+    <div style="font-size:13px;color:var(--muted2);padding-left:80px;margin-bottom:0;line-height:1.8">
+      Giảm calo về maintenance (~2,500 kcal), giữ nguyên protein. Tăng thêm 1–2 bài cardio nhẹ/tuần. Giữ strength không giảm để bảo vệ cơ bắp.
+    </div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:600;margin-bottom:1rem;margin-top:2rem">Cách theo dõi tiến độ</h3>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <div class="tip-title">Cân hàng tuần</div>
+      <div class="tip-body">Cân mỗi sáng sau khi thức dậy, trước khi ăn uống. Lấy trung bình 7 ngày — không nhìn vào từng ngày lẻ vì nước và thức ăn trong ruột biến động nhiều.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <div class="tip-title">Đo vòng cơ</div>
+      <div class="tip-body">Đo vòng vai (ngang đỉnh vai), vòng đùi (ngang giữa đùi), vòng ngực mỗi 2 tuần. Đây là chỉ số chính xác hơn cân nặng để đánh giá tăng cơ.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <div class="tip-title">Ảnh so sánh</div>
+      <div class="tip-body">Chụp ảnh mỗi tháng: cùng giờ (sáng sau ngủ dậy), cùng ánh sáng, cùng pose (trước, bên, sau). Kết quả tháng 3 sẽ rõ hơn nhiều so với cảm nhận hàng ngày.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <div class="tip-title">Nhật ký tập</div>
+      <div class="tip-body">Ghi lại mỗi buổi: bài tập, số sets, số reps, kg tạ. Đây là cách duy nhất để biết bạn có đang progressive overload hay không. Dùng app hoặc sổ tay.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- NGUYÊN TẮC -->
+<section class="section" id="nguyentac">
+  <div class="section-label">Nguyên tắc vàng</div>
+  <h2 class="section-title">7 ĐIỀU KHÔNG ĐƯỢC BỎ QUA</h2>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <div class="tip-title">Progressive Overload</div>
+      <div class="tip-body">Mỗi tuần cố tăng ít nhất 1 rep hoặc thêm 2.5kg. Không tăng tải = cơ không có lý do để phát triển. Đây là nguyên tắc số 1, không có thay thế.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <div class="tip-title">Ngủ 7–9 Tiếng</div>
+      <div class="tip-body">Hormone tăng trưởng (GH) tiết ra nhiều nhất trong giấc ngủ sâu. Thiếu ngủ làm giảm testosterone, tăng cortisol — phá vỡ quá trình tăng cơ 30–40%.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <div class="tip-title">Protein Mỗi Bữa</div>
+      <div class="tip-body">Phân bổ 165g protein thành 5–6 bữa, mỗi bữa 25–40g. Cơ thể không tổng hợp protein tốt khi nạp quá nhiều một lúc. Đừng dồn hết vào 1–2 bữa.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <div class="tip-title">Uống 3.5L Nước</div>
+      <div class="tip-body">Creatine cần nước để hoạt động. Mất nước 2% trọng lượng cơ thể giảm hiệu suất 10–15%. Uống một bình 500ml trước khi tập, một bình trong khi tập.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <div class="tip-title">Deload Mỗi 4 Tuần</div>
+      <div class="tip-body">Tuần 5 mỗi chu kỳ: giảm 40% khối lượng, giữ nguyên kỹ thuật. Gân khớp phục hồi, hệ thần kinh nạp lại. Sau deload thường đẩy được tạ nặng hơn trước.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">06</div>
+      <div class="tip-title">Cardio Vừa Phải</div>
+      <div class="tip-body">Đi bộ nhanh 20–25 phút × 3 lần/tuần là đủ cho sức khỏe tim mạch và đốt mỡ nhẹ. Cardio nhiều hơn ăn vào calo cần thiết cho tăng cơ — phản tác dụng.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">07</div>
+      <div class="tip-title">Kiên nhẫn</div>
+      <div class="tip-body">Intermediate lifter tăng cơ chậm hơn người mới. 1–1.5kg cơ thuần/tháng là kết quả tốt. Đừng so sánh với người khác — so với bản thân tuần trước là đủ.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Giáo án dành cho <strong>Nam · 77kg · 1m65 · 3 năm tập gym</strong></p>
+  <p style="margin-top:8px">Mục tiêu: <strong>77 → 80kg</strong> trong <strong>3 tháng</strong> · Ưu tiên vai to + chân to</p>
+  <p style="margin-top:16px;font-size:12px;color:var(--muted)">Tham khảo bác sĩ hoặc huấn luyện viên trước khi bắt đầu chương trình tập nặng. Điều chỉnh khối lượng tạ theo khả năng thực tế của bạn.</p>
+</footer>
+
+<script>
+  function toggleDay(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
